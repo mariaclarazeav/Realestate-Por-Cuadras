@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>ZEAL × Por Cuadras — Propuesta Comercial</title>
+<style>
+/* ─── TOKENS — siempre oscuro ─── */
+:root {
+  --bg:      #0A0A0A;
+  --bg-2:    #111111;
+  --bg-3:    #1A1A1A;
+  --red:     #810100;
+  --red-dk:  #630000;
+  --cream:   #EDEBDD;
+  --c70:     rgba(237,235,221,.72);
+  --c50:     rgba(237,235,221,.50);
+  --c20:     rgba(237,235,221,.20);
+  --c10:     rgba(237,235,221,.09);
+  --r40:     rgba(129,1,0,.40);
+  --r20:     rgba(129,1,0,.20);
+  --r10:     rgba(129,1,0,.10);
+  --fd: 'Symphony','Didot','Bodoni MT','Cormorant','Garamond',Georgia,serif;
+  --fs: 'Josefin Sans','Century Gothic','Futura','Trebuchet MS','Gill Sans',sans-serif;
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --eout: cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  background:#0A0A0A;
+  color:#EDEBDD;
+  font-family:'Josefin Sans','Century Gothic','Futura','Trebuchet MS',sans-serif;
+  font-size:16px;line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:900;
+  opacity:.05;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  background-size:300px 300px;
+}
+.logo-pin{
+  position:fixed;top:28px;left:36px;z-index:500;
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:17px;letter-spacing:.28em;text-transform:uppercase;
+  color:#EDEBDD;opacity:.55;
+  transition:opacity .3s;
+}
+.logo-pin:hover{opacity:1}
+.logo-pin:focus-visible{outline:2px solid #810100;outline-offset:4px}
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 7%;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 68% 32%, rgba(129,1,0,.13) 0%, transparent 100%),
+    radial-gradient(ellipse 45% 50% at 6% 80%,  rgba(129,1,0,.08) 0%, transparent 100%),
+    #0A0A0A;
+}
+.hero__eyebrow{
+  font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+  color:rgba(237,235,221,.50);margin-bottom:48px;
+  opacity:0;animation:fadeUp .9s var(--eout) .1s forwards;
+}
+.hero__word{
+  font-family:'Symphony','Didot','Bodoni MT','Cormorant','Garamond',Georgia,serif;
+  font-size:clamp(84px,18vw,270px);
+  line-height:.88;letter-spacing:-.01em;
+  color:#EDEBDD;
+  opacity:0;animation:fadeUp 1s var(--eout) .3s forwards;
+}
+.hero__rule{
+  width:100%;height:1px;background:#810100;
+  margin:40px 0;
+  transform:scaleX(0);transform-origin:left;
+  animation:lineIn 1.1s var(--eout) .75s forwards;
+}
+.hero__pair{
+  display:flex;align-items:baseline;gap:20px;
+  opacity:0;animation:fadeUp .9s var(--eout) .95s forwards;
+}
+.hero__x{font-size:22px;color:#810100;line-height:1}
+.hero__client{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(26px,5vw,60px);
+  font-style:italic;color:rgba(237,235,221,.55);letter-spacing:.02em;
+}
+.hero__tagline{
+  margin-top:52px;
+  font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(237,235,221,.45);
+  opacity:0;animation:fadeUp .8s var(--eout) 1.15s forwards;
+}
+.hero__scroll{
+  position:absolute;bottom:44px;right:7%;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  opacity:0;animation:fadeUp .8s var(--eout) 1.5s forwards;
+}
+.hero__scroll-label{
+  font-size:9px;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(237,235,221,.28);writing-mode:vertical-rl;
+}
+.scroll-rail{width:1px;height:60px;background:rgba(237,235,221,.18);position:relative;overflow:hidden}
+.scroll-rail::after{
+  content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:#810100;animation:scrollDown 2.3s ease-in-out 2s infinite;
+}
+.manifesto{
+  background:#810100;padding:88px 7%;text-align:center;
+}
+.manifesto__q{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(22px,4.2vw,56px);
+  font-style:italic;color:#EDEBDD;
+  line-height:1.22;text-wrap:balance;letter-spacing:.01em;
+}
+.manifesto__sub{
+  margin-top:24px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(237,235,221,.58);
+}
+.plans{padding:120px 5%}
+.plans__head{text-align:center;margin-bottom:88px}
+.plans__eye{
+  font-size:10px;letter-spacing:.44em;text-transform:uppercase;
+  color:#810100;margin-bottom:24px;
+}
+.plans__h2{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(30px,5vw,60px);
+  color:#EDEBDD;text-wrap:balance;line-height:1.18;
+}
+.plans__h2 em{font-style:italic;color:rgba(237,235,221,.52)}
+.plans__grid{
+  display:grid;grid-template-columns:1fr;
+  gap:2px;max-width:1360px;margin:0 auto;
+}
+@media(min-width:900px){.plans__grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:#111111;
+  padding:54px 44px 50px;
+  display:flex;flex-direction:column;
+  position:relative;
+  border-top:1px solid rgba(237,235,221,.09);
+  transition:background .35s var(--ease);
+}
+.card:hover{background:#181818}
+.card--elite{
+  background:#100505;
+  border-top:2px solid #810100;
+}
+.card--elite:hover{background:#170707}
+.card__badge{
+  position:absolute;top:-1px;right:32px;
+  background:#810100;color:#EDEBDD;
+  font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;
+  padding:7px 15px;
+}
+.card__label{
+  font-size:10px;letter-spacing:.44em;text-transform:uppercase;
+  color:rgba(237,235,221,.45);margin-bottom:10px;
+}
+.card--elite .card__label{color:#810100}
+.card__name{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:28px;letter-spacing:.18em;text-transform:uppercase;
+  color:#EDEBDD;font-weight:400;margin-bottom:32px;
+}
+.card__price{margin-bottom:8px}
+.card__amount{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(32px,3.5vw,48px);
+  color:#EDEBDD;line-height:1;font-variant-numeric:tabular-nums;
+}
+.card__per{font-size:13px;color:rgba(237,235,221,.55);margin-left:5px;letter-spacing:.04em}
+.card__bonus{font-size:12px;color:#810100;letter-spacing:.04em;margin-top:9px;font-style:italic}
+.card__perm{
+  display:inline-block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 13px;
+  border:1px solid rgba(237,235,221,.22);color:rgba(237,235,221,.50);
+  margin:22px 0 30px;
+}
+.card--elite .card__perm{border-color:rgba(129,1,0,.45);color:#810100}
+.card__rule{height:1px;background:rgba(237,235,221,.09);margin-bottom:30px}
+.card--elite .card__rule{background:rgba(129,1,0,.35)}
+.card__list{list-style:none;flex:1;margin-bottom:38px}
+.card__list li{
+  font-size:13.5px;color:rgba(237,235,221,.62);
+  padding:9px 0;border-bottom:1px solid rgba(237,235,221,.08);
+  display:flex;align-items:flex-start;gap:14px;line-height:1.55;
+}
+.card--elite .card__list li{border-color:rgba(129,1,0,.18)}
+.card__list li::before{
+  content:'—';color:#810100;flex-shrink:0;
+  font-family:'Symphony','Didot',Georgia,serif;margin-top:1px;
+}
+.card__list li strong{color:#EDEBDD;font-weight:400}
+.card__total{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(237,235,221,.50);margin-bottom:36px;padding-top:18px;
+}
+.card__total span{color:#EDEBDD;font-size:15px;letter-spacing:.05em}
+.card__cta{
+  display:block;width:100%;padding:18px 20px;text-align:center;
+  font-family:'Josefin Sans','Century Gothic','Futura',sans-serif;
+  font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;
+  border:1px solid rgba(237,235,221,.28);
+  color:#EDEBDD;background:transparent;
+  cursor:pointer;transition:all .3s var(--ease);
+}
+.card__cta:hover{background:#EDEBDD;color:#0A0A0A;border-color:#EDEBDD}
+.card--elite .card__cta{background:#810100;border-color:#810100;color:#EDEBDD}
+.card--elite .card__cta:hover{background:#630000;border-color:#630000}
+.card__cta:focus-visible{outline:2px solid #810100;outline-offset:4px}
+.terms{padding:110px 5%;border-top:1px solid rgba(237,235,221,.08)}
+.terms__head{margin-bottom:68px}
+.terms__eye{
+  font-size:10px;letter-spacing:.44em;text-transform:uppercase;
+  color:#810100;margin-bottom:22px;
+}
+.terms__h2{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(28px,4vw,52px);
+  color:#EDEBDD;line-height:1.15;
+}
+.terms__h2 em{font-style:italic;color:rgba(237,235,221,.50)}
+.terms__grid{
+  display:grid;grid-template-columns:1fr;gap:0;max-width:1040px;
+}
+@media(min-width:760px){.terms__grid{grid-template-columns:1fr 1fr;column-gap:76px}}
+.term{padding:22px 0;border-bottom:1px solid rgba(237,235,221,.08)}
+.term:last-child{border-bottom:none}
+.term__lbl{
+  font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;
+  color:#810100;margin-bottom:10px;
+}
+.term__txt{font-size:13.5px;color:rgba(237,235,221,.60);line-height:1.7}
+.term__txt strong{color:#EDEBDD;font-weight:400}
+.fcta{
+  background:#810100;padding:76px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+}
+.fcta__left h3{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:clamp(22px,3.5vw,44px);
+  color:#EDEBDD;line-height:1.2;text-wrap:balance;
+}
+.fcta__left p{margin-top:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,235,221,.60)}
+.fcta__btn{
+  display:inline-block;padding:18px 44px;
+  font-family:'Josefin Sans','Century Gothic',sans-serif;
+  font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  border:1px solid #EDEBDD;color:#EDEBDD;background:transparent;
+  white-space:nowrap;transition:all .3s var(--ease);cursor:pointer;
+}
+.fcta__btn:hover{background:#EDEBDD;color:#810100}
+.fcta__btn:focus-visible{outline:2px solid #EDEBDD;outline-offset:4px}
+footer{
+  padding:68px 5%;border-top:1px solid rgba(237,235,221,.08);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:24px;
+}
+.foot-brand{
+  font-family:'Symphony','Didot','Bodoni MT',Georgia,serif;
+  font-size:32px;letter-spacing:.2em;color:#EDEBDD;
+}
+.foot-meta{font-size:11px;letter-spacing:.12em;color:rgba(237,235,221,.28);margin-top:6px}
+.foot-right{text-align:right}
+.foot-right p{font-size:11.5px;color:rgba(237,235,221,.28);letter-spacing:.1em}
+.foot-right p+p{margin-top:5px;color:#810100;opacity:.8}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+@keyframes lineIn{
+  from{transform:scaleX(0)}
+  to  {transform:scaleX(1)}
+}
+@keyframes scrollDown{
+  0%  {top:-100%}
+  45% {top:100%}
+  100%{top:100%}
+}
+.rv{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .85s var(--eout),transform .85s var(--eout);
+}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.12s}
+.rv.d2{transition-delay:.24s}
+.rv.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="logo-pin" href="#top">ZEAL</a>
+<section class="hero" id="top" aria-label="Portada">
+  <p class="hero__eyebrow">Propuesta Comercial · Julio 2025</p>
+  <h1 class="hero__word" aria-label="ZEAL">ZEAL</h1>
+  <div class="hero__rule" aria-hidden="true"></div>
+  <div class="hero__pair">
+    <span class="hero__x" aria-hidden="true">×</span>
+    <span class="hero__client">Por Cuadras</span>
+  </div>
+  <p class="hero__tagline">Agencia de contenido luxury para inmobiliarias de alto perfil</p>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="scroll-rail"></div>
+    <span class="hero__scroll-label">Explorar</span>
+  </div>
+</section>
+<section class="manifesto" aria-label="Filosofía ZEAL">
+  <p class="manifesto__q">“No producimos contenido.<br>Creamos deseo.”</p>
+  <p class="manifesto__sub">Cada propiedad merece ser presentada como la aspiración que es</p>
+</section>
+<section class="plans" id="planes">
+  <header class="plans__head rv">
+    <p class="plans__eye">Planes de servicio 2025</p>
+    <h2 class="plans__h2">Elige el nivel de <em>presencia</em><br>que tu marca merece</h2>
+  </header>
+  <div class="plans__grid">
+    <article class="card rv d1" aria-label="Plan Presencia">
+      <p class="card__label">Plan</p>
+      <h3 class="card__name">Presencia</h3>
+      <div class="card__price">
+        <span class="card__amount">$4.000.000</span><span class="card__per">/mes</span>
+        <p class="card__bonus">+ $600.000 por propiedad cerrada</p>
+      </div>
+      <span class="card__perm">Sin permanencia mínima</span>
+      <div class="card__rule"></div>
+      <ul class="card__list">
+        <li><strong>20 reels</strong> de propiedades — edición luxury</li>
+        <li><strong>20 carruseles</strong> de propiedades (10–15 fotos c/u)</li>
+        <li><strong>4 reels informativos</strong> con Ana Isabel</li>
+        <li><strong>4 carruseles</strong> informativos de sector</li>
+        <li>Manejo de redes sociales</li>
+        <li>Publicación <strong>lunes a viernes</strong></li>
+        <li><strong>4 jornadas</strong> de producción en campo / mes</li>
+      </ul>
+      <p class="card__total">Total piezas: <span>48 / mes</span></p>
+      <a class="card__cta" href="https://wa.me/message/JR7KGWDALWWPD1?text=Hola%20equipo%20ZEAL%2C%20estoy%20interesado%20en%20el%20Plan%20Presencia%20para%20Por%20Cuadras.%20Quisiera%20conocer%20los%20siguientes%20pasos." target="_blank" rel="noopener noreferrer">Solicitar Plan Presencia</a>
+    </article>
+    <article class="card rv d2" aria-label="Plan Esencial">
+      <p class="card__label">Plan</p>
+      <h3 class="card__name">Esencial</h3>
+      <div class="card__price">
+        <span class="card__amount">$6.000.000</span><span class="card__per">/mes</span>
+      </div>
+      <span class="card__perm">Sin permanencia mínima</span>
+      <div class="card__rule"></div>
+      <ul class="card__list">
+        <li><strong>10 reels</strong> de propiedades — edición luxury</li>
+        <li><strong>10 carruseles</strong> de propiedades (10–15 fotos c/u)</li>
+        <li><strong>2 reels informativos</strong> con Ana Isabel</li>
+        <li><strong>2 carruseles</strong> informativos de sector</li>
+        <li>Manejo de redes sociales <strong>(todas las redes)</strong></li>
+        <li>Email marketing — <strong>hasta 2 campañas / mes</strong></li>
+        <li>Diseño gráfico e <strong>identidad de marca</strong></li>
+        <li>Publicación <strong>2 veces por semana</strong></li>
+        <li><strong>2 jornadas</strong> de producción en campo / mes</li>
+      </ul>
+      <p class="card__total">Total piezas: <span>24 / mes</span></p>
+      <a class="card__cta" href="https://wa.me/message/JR7KGWDALWWPD1?text=Hola%20equipo%20ZEAL%2C%20estoy%20interesado%20en%20el%20Plan%20Esencial%20para%20Por%20Cuadras.%20Quisiera%20conocer%20los%20siguientes%20pasos." target="_blank" rel="noopener noreferrer">Solicitar Plan Esencial</a>
+    </article>
+    <article class="card card--elite rv d3" aria-label="Plan Élite — Recomendado">
+      <div class="card__badge">Recomendado</div>
+      <p class="card__label">Plan</p>
+      <h3 class="card__name">Élite</h3>
+      <div class="card__price">
+        <span class="card__amount">$7.000.000</span><span class="card__per">/mes</span>
+      </div>
+      <span class="card__perm">Permanencia mínima: 3 meses</span>
+      <div class="card__rule"></div>
+      <ul class="card__list">
+        <li><strong>20 reels</strong> de propiedades — edición luxury</li>
+        <li><strong>20 carruseles</strong> de propiedades (10–15 fotos c/u)</li>
+        <li><strong>4 reels informativos</strong> con Ana Isabel</li>
+        <li><strong>4 carruseles</strong> informativos de sector</li>
+        <li>Manejo de redes sociales <strong>(todas las redes)</strong></li>
+        <li>Email marketing — <strong>hasta 3 campañas / mes</strong></li>
+        <li>Diseño gráfico e <strong>identidad de marca</strong></li>
+        <li>Presencia física del equipo ZEAL — <strong>1 vez por semana</strong></li>
+        <li>Acceso a <strong>cámaras, drones y micrófonos premium</strong></li>
+        <li><strong>Reporte mensual</strong> de resultados</li>
+        <li>Publicación <strong>lunes a viernes</strong></li>
+        <li><strong>4 jornadas</strong> de producción en campo / mes</li>
+      </ul>
+      <p class="card__total">Total piezas: <span>48 / mes</span></p>
+      <a class="card__cta" href="https://wa.me/message/JR7KGWDALWWPD1?text=Hola%20equipo%20ZEAL%2C%20estoy%20interesado%20en%20el%20Plan%20%C3%89lite%20para%20Por%20Cuadras.%20Quisiera%20conocer%20los%20siguientes%20pasos." target="_blank" rel="noopener noreferrer">Solicitar Plan Élite</a>
+    </article>
+  </div>
+</section>
+<section class="terms" id="terminos">
+  <header class="terms__head rv">
+    <p class="terms__eye">Términos y condiciones</p>
+    <h2 class="terms__h2">Transparencia<br><em>como estándar</em></h2>
+  </header>
+  <div class="terms__grid">
+    <div class="term rv"><p class="term__lbl">Forma de Pago</p><p class="term__txt"><strong>50% al inicio del mes, 50% a los 15 días.</strong> Sin excepción en ningún plan.</p></div>
+    <div class="term rv d1"><p class="term__lbl">Bono por Cierre</p><p class="term__txt">Exclusivo del Plan Presencia. <strong>$600.000 por propiedad vendida</strong> con contenido ZEAL activo, sin importar el canal de venta. Se liquida mensualmente con reporte de cierres.</p></div>
+    <div class="term rv"><p class="term__lbl">Salida Anticipada — Presencia</p><p class="term__txt">Si Por Cuadras termina el contrato, reconoce a ZEAL <strong>$300.000 por cada propiedad con contenido activo</strong> que se cierre en los 6 meses siguientes a la salida.</p></div>
+    <div class="term rv d1"><p class="term__lbl">Permanencia</p><p class="term__txt">Solo el Plan Élite exige <strong>permanencia mínima de 3 meses</strong>. La terminación anticipada implica el pago íntegro del mes en curso.</p></div>
+    <div class="term rv"><p class="term__lbl">Redes Sociales</p><p class="term__txt">ZEAL gestiona todas las redes de Por Cuadras durante la vigencia. <strong>Por Cuadras no publica contenido por fuera del calendario</strong> sin aprobación previa de ZEAL.</p></div>
+    <div class="term rv d1"><p class="term__lbl">Correcciones</p><p class="term__txt"><strong>Máximo 3 rondas de ajuste</strong> por entrega audiovisual. Revisiones adicionales se cotizan por separado.</p></div>
+    <div class="term rv"><p class="term__lbl">Servicios Extra</p><p class="term__txt">Todo lo que esté fuera del plan se <strong>cotiza y aprueba por escrito</strong> antes de ejecutarse. Sin sorpresas.</p></div>
+    <div class="term rv d1"><p class="term__lbl">Pauta Publicitaria</p><p class="term__txt">Siempre es <strong>inversión aparte del cliente</strong>. ZEAL gestiona, nunca adelanta ni responde por el presupuesto.</p></div>
+    <div class="term rv"><p class="term__lbl">Producción en Campo</p><p class="term__txt">Equipo técnico, transporte y logística se <strong>facturan directamente de Por Cuadras</strong> al equipo de producción. No incluidos en ningún fee mensual.</p></div>
+    <div class="term rv d1"><p class="term__lbl">Zona Base</p><p class="term__txt"><strong>Rionegro · Llanogrande · La Ceja · El Retiro · Guarne.</strong> Municipios fuera de esta zona tienen costo adicional cotizado por escrito.</p></div>
+  </div>
+</section>
+<div class="fcta rv">
+  <div class="fcta__left">
+    <h3>¿Listos para transformar<br>la presencia de Por Cuadras?</h3>
+    <p>Hablemos hoy · Sin compromisos</p>
+  </div>
+  <a class="fcta__btn" href="https://wa.me/message/JR7KGWDALWWPD1?text=Hola%20equipo%20ZEAL%2C%20me%20gustar%C3%ADa%20agendar%20una%20conversaci%C3%B3n%20sobre%20la%20propuesta%20comercial%20para%20Por%20Cuadras." target="_blank" rel="noopener noreferrer">Iniciar Conversación</a>
+</div>
+<footer>
+  <div>
+    <p class="foot-brand">ZEAL</p>
+    <p class="foot-meta">Agencia de Contenido Luxury</p>
+  </div>
+  <div class="foot-right">
+    <p>Propuesta para Por Cuadras · Julio 2025</p>
+    <p>Antioquia, Colombia</p>
+  </div>
+</footer>
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
